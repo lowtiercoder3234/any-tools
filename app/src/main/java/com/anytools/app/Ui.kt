@@ -17,7 +17,7 @@ class Ui(private val a: Activity, name: String) {
     private val dark = (a.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
     private val bg = if (dark) 0xFF111218.toInt() else 0xFFF6F6FA.toInt()
     private val card = if (dark) 0xFF1E2029.toInt() else 0xFFFFFFFF.toInt()
-    private val text = if (dark) 0xFFEDEEF7.toInt() else 0xFF1B1C2E.toInt()
+    private val fg = if (dark) 0xFFEDEEF7.toInt() else 0xFF1B1C2E.toInt()
     private val muted = if (dark) 0xFF9A9CB0.toInt() else 0xFF6B6D80.toInt()
     private val accent = 0xFF6366F1.toInt()
     private val light = Typeface.create("sans-serif-light", Typeface.NORMAL)
@@ -32,7 +32,7 @@ class Ui(private val a: Activity, name: String) {
 
     fun label(t: String, size: Float = 16f) = TextView(a).apply {
         text = t; textSize = size; typeface = light
-        setTextColor(if (size <= 14f) muted else text)
+        setTextColor(if (size <= 14f) muted else fg)
         setPadding(0, dp(if (size >= 20f) 8 else 14), 0, dp(6))
     }.also { root.addView(it) }
 
@@ -56,7 +56,7 @@ class Ui(private val a: Activity, name: String) {
             layoutParams = LinearLayout.LayoutParams(dp(48), dp(48))
         })
         val col = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, 0, 0) }
-        col.addView(TextView(a).apply { this.text = title; textSize = 17f; typeface = light; setTextColor(text) })
+        col.addView(TextView(a).apply { this.text = title; textSize = 17f; typeface = light; setTextColor(fg) })
         col.addView(TextView(a).apply { this.text = sub; textSize = 13f; typeface = light; setTextColor(muted) })
         row.addView(col)
         root.addView(row)
@@ -69,7 +69,7 @@ class Ui(private val a: Activity, name: String) {
         items.forEach { (n, v) ->
             val r = RadioButton(a).apply {
                 text = n; id = View.generateViewId(); typeface = light
-                setTextColor(text.let { this@Ui.text }); buttonTintList = ColorStateList.valueOf(accent)
+                setTextColor(fg); buttonTintList = ColorStateList.valueOf(accent)
             }
             g.addView(r)
             if (v == saved) g.check(r.id)
