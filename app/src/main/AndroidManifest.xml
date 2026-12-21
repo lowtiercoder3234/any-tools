@@ -4,16 +4,26 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:label="AnyTools"
-        android:icon="@android:drawable/ic_menu_camera"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.DeviceDefault.DayNight">
+        <meta-data android:name="com.google.mlkit.vision.DEPENDENCIES" android:value="subject_segment" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".RecorderActivity" android:label="Screen recorder" />
+        <activity android:name=".PhotoActivity" android:label="Photo editor" />
+        <activity android:name=".VideoActivity" android:label="Video compressor" />
+        <activity android:name=".FilesActivity" android:label="Files" />
+        <activity android:name=".PdfActivity" android:label="PDF tools" />
+        <activity android:name=".OcrActivity" android:label="Text from image" />
+        <activity android:name=".ColorActivity" android:label="Color picker" />
         <service
             android:name=".RecordService"
             android:exported="false"
